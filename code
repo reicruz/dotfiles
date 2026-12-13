@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+base=$(cd "$(dirname "$0")" && pwd)
+cli="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
+if [[ ! -x "$cli" ]]; then cli=$(command -v code); fi
+exec "$cli" --user-data-dir "$base/vscode" --extensions-dir "$base/extensions" "$@"

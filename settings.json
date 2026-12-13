@@ -1,0 +1,13 @@
+{
+  "security.workspace.trust.untrustedFiles": "open",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "terminal.integrated.inheritEnv": false,
+  "python.analysis.typeCheckingMode": "standard",
+  "files.trimTrailingWhitespace": true,
+  "editor.wordWrap": "on",
+  "editor.minimap.enabled": false,
+  "editor.formatOnSave": true,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "workbench.startupEditor": "none",
+  "terminal.integrated.initialHint": false
+}
