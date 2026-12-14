@@ -6,7 +6,9 @@ On a Mac with Node, npm and Claude Code, unpack the ZIP into your home directory
 claude --add-dir ~/dotfiles
 ```
 
-Enter `/day0-setup` or use `/day0-setup --preview` to check prerequisites first. Open **Profiles → Day0** in iTerm2. Run `daycode .` there to open the isolated VS Code environment. Keep the lead Claude session open for `/swarm orient`, `investigate`, `find`, `plan`, `review` and `demo`.
+Enter `/day0-setup` or use `/day0-setup --preview` to check prerequisites first. Open **Profiles → Day0** in iTerm2. Run `daycode .` there to open the isolated VS Code environment. Keep the lead Claude session open for `/swarm orient`, `investigate`, `find`, `perf`, `plan`, `review` and `demo`.
+
+Try `/swarm perf --agents 3 Investigate dashboard loading as accounts grow`. Workers inspect source and the lead ranks hypotheses with a measurement plan. Omit the count for adaptive sizing or the focus to let Claude pick a user journey.
 
 ## Manual setup
 
