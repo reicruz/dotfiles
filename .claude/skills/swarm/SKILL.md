@@ -1,7 +1,7 @@
 ---
 name: swarm
-description: Coordinate read-only Explore agents through a local Vercel Board for orientation, diagnosis, discovery, performance analysis, planning, review or demo preparation.
-argument-hint: "<orient|investigate|find|perf|plan|review|demo> [--agents 1-5] [objective]"
+description: Coordinate read-only Explore agents through a local Vercel Board for orientation, diagnosis, discovery, performance analysis, planning, review or engineering debriefs.
+argument-hint: "<orient|investigate|find|perf|plan|review|debrief> [--agents 1-5] [objective]"
 disable-model-invocation: true
 ---
 
@@ -19,13 +19,15 @@ Use these starting points, adjusting to the actual repo and scope.
 | --- | --- | --- |
 | orient | 3 for startup and tests, request path, persistence | Verified entry points, commands and one end-to-end trace. Identify the first thing to run. |
 | investigate | 2 for caller state and service behavior. Add storage if distinct. | Reproduction, ranked hypotheses, evidence that could disprove each, smallest fix and regression check. |
-| find | 3 for UX, performance and reliability. Split out data access or product gaps for broader searches. | Deduplicate and rank up to three opportunities by impact, confidence, effort and demo value. Recommend one and how to confirm it. |
+| find | 3 for UX, performance and reliability. Split out data access or product gaps for broader searches. | Deduplicate and rank up to three opportunities by impact, confidence, effort and ease of verification. Recommend one and how to confirm it. |
 | perf | Up to 4 for request waterfalls and payloads, React rendering, Next.js loading and bundles, API and storage. Combine overlapping scopes. | Rank up to three bottleneck hypotheses for one user journey and give a repeatable before/after measurement plan. |
 | plan | 2 for user flow and API contract. Add tests or rollout for complex changes. | A thin end-to-end slice, ownership boundaries, alternatives, acceptance checks and what to cut first. |
 | review | 2 for correctness and coverage. Add a specialist only for a relevant risk. | Findings by severity with trigger, consequence, file:line and verification. State remaining gaps if clean. |
-| demo | 2 for outcome evidence and panel questions | A short walkthrough, measured evidence, tradeoffs, scaling limits, AI contributions and three challenging questions with answer points. |
+| debrief | 2 for user outcomes and operational risks | Concise engineering summary of verified changes, tradeoffs, limitations and next checks. |
 
-For review, inspect the requested diff or use git status --short, git diff and git diff --cached. Include relevant untracked work. If no review target exists, ask for one before dispatch. Give workers relevant diff excerpts or changed symbols since they cannot run git. For demo use actual changes, supplied notes and recorded checks. Clearly label missing evidence.
+For review, inspect the requested diff or use git status --short, git diff and git diff --cached. Include relevant untracked work. If no review target exists, ask for one before dispatch. Give workers relevant diff excerpts or changed symbols since they cannot run git.
+
+For debrief, use the requested changes or the work discussed in this session. If neither is clear, inspect the working diff and ask for a target if it is empty. Give workers relevant excerpts, notes and recorded checks. Trace user-visible outcomes to evidence. Distinguish measured results from expected effects and flag unsupported claims. Explain documented decisions and alternatives without guessing intent. Challenge assumptions about failure recovery, scaling and observability. Prioritize unresolved risks and name the next check for each. Skip unrelated sections.
 
 Choose the smallest useful set of non-overlapping scopes. One worker for a single bounded check, two or three for most work, four or five only for genuinely independent areas. For explicit counts, subdivide into distinct questions. Announce the mode, count and one-line division of work. Never inflate findings to justify a worker.
 

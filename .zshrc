@@ -1,4 +1,4 @@
-# Loaded only by the Day0 iTerm profile.
+# Loaded only by the Dev iTerm profile.
 typeset -U path
 path=("$HOME/.local/bin" "$HOME/.docker/bin" /opt/homebrew/bin /usr/local/bin $path)
 export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
@@ -12,5 +12,5 @@ zstyle ':omz:update' mode disabled
 DISABLE_AUTO_TITLE=true
 source "$ZSH/oh-my-zsh.sh"
 source "$ZDOTDIR/.p10k.zsh"
-alias daycode='"$ZDOTDIR/code"'
+alias devcode='"$ZDOTDIR/code"'
 source "$ZDOTDIR/highlighting/zsh-syntax-highlighting.zsh"

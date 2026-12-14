@@ -9,7 +9,7 @@ case ${1:-} in
 esac
 [[ "$target" = /* && -d "$target" ]] || exit 2
 command -v node >/dev/null
-base="$target/.config/day0"
+base="$target/.config/dev-shell"
 profiles="$target/Library/Application Support/iTerm2/DynamicProfiles"
 fonts="$target/Library/Fonts"
 mkdir -p "$base/vscode/User" "$profiles" "$fonts"
@@ -18,13 +18,13 @@ trap 'rm -rf "$scratch"' EXIT
 
 fetch_repo() {
   local repo=$1 rev=$2 dest=$3
-  if [[ -f "$dest/.day0-$rev" ]]; then return; fi
+  if [[ -f "$dest/.dev-shell-$rev" ]]; then return; fi
   if [[ -e "$dest" ]]; then echo "Check existing directory: $dest" >&2; exit 1; fi
   local tmp
   tmp=$(mktemp -d "$scratch/pkg.XXXXXX")
   curl -fsSL --retry 2 --max-time 60 "https://codeload.github.com/$repo/tar.gz/$rev" |
     tar -xz -C "$tmp" --strip-components=1
-  touch "$tmp/.day0-$rev"
+  touch "$tmp/.dev-shell-$rev"
   mv "$tmp" "$dest"
 }
 
@@ -41,7 +41,7 @@ done
 cp .zshrc .p10k.zsh code "$base/"
 chmod +x "$base/code"
 cp settings.json "$base/vscode/User/settings.json"
-node - "$base" "$profiles/day0.json" <<'JS'
+node - "$base" "$profiles/dev-shell.json" <<'JS'
 const fs = require("node:fs");
 const [dir, dest] = process.argv.slice(2);
 const config = require("./iterm.json");
@@ -53,10 +53,10 @@ if (fs.existsSync(dest) && JSON.parse(fs.readFileSync(dest)).Profiles[0].Guid !=
 fs.writeFileSync(dest + ".tmp", JSON.stringify(config, null, 2));
 fs.renameSync(dest + ".tmp", dest);
 JS
-echo "Day0 profile ready. Choose Profiles > Day0 in iTerm2."
+echo "Dev profile ready. Choose Profiles > Dev in iTerm2."
 if [[ "$1" == --apply ]]; then
   args=()
   while IFS= read -r ext; do args+=(--install-extension "$ext"); done < extensions.txt
   "$base/code" "${args[@]}"
-  echo "Open a project with daycode . in the Day0 shell."
+  echo "Open a project with devcode . in the Dev shell."
 fi
